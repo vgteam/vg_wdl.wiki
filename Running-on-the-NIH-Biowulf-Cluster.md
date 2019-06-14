@@ -186,7 +186,7 @@ echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_parental_graph_constructio
     REF_FASTA_GZ='${WORKFLOW_INPUT_DIR}/hs37d5.fa.gz' \
     PED_FILE='${WORKFLOW_INPUT_DIR}/HG002.ped' \
     GEN_MAP_FILES='${WORKFLOW_INPUT_DIR}/genetic_map_GRCh37.tar' \
-    GRAPH_NAME='${PROBAND_SAMPLE_NAME}_parental_graph_chr21'
+    GRAPH_NAME='${PROBAND_SAMPLE_NAME}_parental_graph_chr21' \
     USE_HAPLOTYPES='true' \
     MAKE_SNARLS='true' \
     USE_DECOYS='false' \
