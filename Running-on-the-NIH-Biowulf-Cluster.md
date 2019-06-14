@@ -178,8 +178,6 @@ echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_parental_graph_constructio
     SAMPLE_NAME_MATERNAL='${MATERNAL_SAMPLE_NAME}' \
     SAMPLE_NAME_PATERNAL='${PATERNAL_SAMPLE_NAME}' \
     SAMPLE_NAME_PROBAND='${PROBAND_SAMPLE_NAME}' \
-    PATH_LIST_FILE='${WORKFLOW_INPUT_DIR}/path_list_21.txt' \
-    XG_FILE='${WORKFLOW_INPUT_DIR}/snp1kg_maf0.01_chr21.xg' \
     REF_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa' \
     REF_INDEX_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa.fai' \
     REF_DICT_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.dict' \
