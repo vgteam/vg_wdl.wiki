@@ -54,6 +54,9 @@ wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa -O /data/$USER
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa.fai -O /data/$USER/tiny_workflow_inputs/hs37d5.fa.fai
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.dict -O /data/$USER/tiny_workflow_inputs/hs37d5.dict
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/snpEff_v4_3_GRCh37.75.zip -O /data/$USER/tiny_workflow_inputs/snpEff_v4_3_GRCh37.75.zip
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa.gz -O /data/$USER/tiny_workflow_inputs/hs37d5.fa.gz
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/HG002.ped -O /data/$USER/tiny_workflow_inputs/HG002.ped
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/genetic_map_GRCh37.tar -O /data/$USER/tiny_workflow_inputs/genetic_map_GRCh37.tar
 ```
 Collect input read data
 ```
@@ -158,6 +161,49 @@ Run the trio genotyping workflow
 ```
 cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
 sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
+```
+#### Step 3: Paternal Graph Construction
+Setup workflow bash script
+```
+cd ${COHORT_WORKFLOW_DIR}
+rm -f ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
+echo '#!/bin/bash' >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
+echo "module load cromwell/40 python/3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
+echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
+echo "cd ${COHORT_WORKFLOW_DIR}" >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
+echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_call.wdl \
+    COHORT_JOINT_VCF='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs/outputs/vgTrioPipeline.output_cohort_vcf/cohort_joint_genotyped_${PROBAND_SAMPLE_NAME}.vcf.gz' \
+    COHORT_JOINT_VCF_INDEX='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs/outputs/vgTrioPipeline.output_cohort_vcf_index/cohort_joint_genotyped_${PROBAND_SAMPLE_NAME}.vcf.gz.tbi' \
+    MATERNAL_INPUT_BAM_FILE='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs/vgTrioPipeline.output_maternal_bam/${MATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam' \
+    MATERNAL_INPUT_BAM_FILE_INDEX='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs/vgTrioPipeline.output_maternal_bam_index/${MATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam.bai' \
+    PATERNAL_INPUT_BAM_FILE='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs/vgTrioPipeline.output_paternal_bam/${PATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam' \
+    PATERNAL_INPUT_BAM_FILE_INDEX='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs/vgTrioPipeline.output_paternal_bam_index/${PATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam.bai' \
+    PROBAND_INPUT_BAM_FILE='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs/vgTrioPipeline.output_proband_bam/${PROBAND_SAMPLE_NAME}_merged.indel_realigned.bam' \
+    PROBAND_INPUT_BAM_FILE_INDEX='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs/vgTrioPipeline.output_proband_bam_index/${PROBAND_SAMPLE_NAME}_merged.indel_realigned.bam.bai' \
+    SAMPLE_NAME_MATERNAL='${MATERNAL_SAMPLE_NAME}' \
+    SAMPLE_NAME_PATERNAL='${PATERNAL_SAMPLE_NAME}' \
+    SAMPLE_NAME_PROBAND='${PROBAND_SAMPLE_NAME}' \
+    PATH_LIST_FILE='${WORKFLOW_INPUT_DIR}/path_list_21.txt' \
+    XG_FILE='${WORKFLOW_INPUT_DIR}/snp1kg_maf0.01_chr21.xg' \
+    REF_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa' \
+    REF_INDEX_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa.fai' \
+    REF_DICT_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.dict' \
+    VG_CONTAINER='quay.io/vgteam/vg:v1.16.0' \
+    CONTIGS=['21'] \
+    REF_FASTA_GZ='${WORKFLOW_INPUT_DIR}/hs37d5.fa.gz' \
+    PED_FILE='${WORKFLOW_INPUT_DIR}/HG002.ped' \
+    GEN_MAP_FILES='${WORKFLOW_INPUT_DIR}/genetic_map_GRCh37.tar' \
+    GRAPH_NAME='${PROBAND_SAMPLE_NAME}_parental_graph_chr21'
+    USE_HAPLOTYPES='true' \
+    MAKE_SNARLS='true' \
+    USE_DECOYS='false' \
+    -c ${VG_WDL_WORKFLOW_DIR}/custom_biowulf_cromwell_singularity.conf \
+    -d ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.final_outputs" >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
+```
+Run the trio genotyping workflow
+```
+cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
 ```
 
 
