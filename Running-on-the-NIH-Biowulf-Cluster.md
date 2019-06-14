@@ -8,7 +8,7 @@ cd /data/$USER
 Launch an interactive session on Biowulf and load requisite Biowulf modules:
 ```
 sinteractive
-module load cromwell/40 git python3.6
+module load cromwell/40 git python/3.6
 ```
 
 Clone the github repo and create a work directory for running the wdl workflow:
@@ -83,7 +83,7 @@ Setup workflow bash script
 cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
 rm -f ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "#!/bin/bash" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
-echo "module load cromwell/40 python3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+echo "module load cromwell/40 python/3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_map.wdl \
@@ -166,7 +166,7 @@ Setup workflow bash script
 cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
 rm -f ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "#!/bin/bash" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
-echo "module load cromwell/40 python3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+echo "module load cromwell/40 python/3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_map.wdl \
