@@ -1,5 +1,5 @@
 ## Setup Instructions
-### Setup the main working directory
+#### Setup the main working directory
 cd into a directory with at least 200 GB of allocated Disk space
 ```
 cd /data/$USER
@@ -25,7 +25,7 @@ source miniwdl_venv/bin/activate
 pip3 install ./miniwdl
 deactivate
 ```
-### Download graph reference and misc workflow inputs
+#### Download graph reference indices and misc workflow inputs
 Create workflow inputs directory and download files
 ```
 mkdir -p /data/$USER/workflow_inputs
@@ -40,8 +40,91 @@ wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa.fai -O /data/$
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.dict -O /data/$USER/workflow_inputs/hs37d5.dict
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/snpEff_v4_3_GRCh37.75.zip -O /data/$USER/workflow_inputs/snpEff_v4_3_GRCh37.75.zip
 ```
+## Tiny HG002 Example
+Create small workflow inputs directory and download files
+```
+mkdir -p /data/$USER/tiny_workflow_inputs
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/path_list_21.txt -O /data/$USER/workflow_inputs/path_list_21.txt
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.xg -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.xg
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.gcsa -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.gcsa
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.gcsa.lcp -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.gcsa.lcp
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.gbwt -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.gbwt
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.snarls -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.snarls
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa -O /data/$USER/tiny_workflow_inputs/hs37d5.fa
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa.fai -O /data/$USER/tiny_workflow_inputs/hs37d5.fa.fai
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.dict -O /data/$USER/tiny_workflow_inputs/hs37d5.dict
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/snpEff_v4_3_GRCh37.75.zip -O /data/$USER/tiny_workflow_inputs/snpEff_v4_3_GRCh37.75.zip
+```
+Collect input read data
+```
+COHORT_NAME="HG002"
+READ_DATA_DIR="/data/${USER}/vg_wdl_testrun/${COHORT_NAME}_cohort_workdir/input_reads"
+mkdir -p ${READ_DATA_DIR} && cd ${READ_DATA_DIR}
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/test_input_reads/HG002_chr21_1.tiny.2x250.fastq.gz -O HG002_read_pair_1.fq.gz
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/test_input_reads/HG002_chr21_2.tiny.2x250.fastq.gz -O HG002_read_pair_2.fq.gz
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/test_input_reads/HG003_chr21_1.tiny.2x250.fastq.gz -O HG003_read_pair_1.fq.gz
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/test_input_reads/HG003_chr21_2.tiny.2x250.fastq.gz -O HG003_read_pair_2.fq.gz
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/test_input_reads/HG004_chr21_1.tiny.2x250.fastq.gz -O HG004_read_pair_1.fq.gz
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/test_input_reads/HG004_chr21_2.tiny.2x250.fastq.gz -O HG004_read_pair_2.fq.gz
+```
+#### Step 1: Maternal-Paternal-Proband VG Mapping
+CD into cohort work directory and setup input variables.
+Only need to change `MATERNAL_SAMPLE_NAME`, `PATERNAL_SAMPLE_NAME` and `PROBAND_SAMPLE_NAME` from this template.
+```
+MATERNAL_SAMPLE_NAME="HG004"
+PATERNAL_SAMPLE_NAME="HG003"
+PROBAND_SAMPLE_NAME="HG002"
+VG_WDL_WORKFLOW_DIR="/data/${USER}/vg_wdl/workflows"
+WORKFLOW_INPUT_DIR="/data/${USER}/tiny_workflow_inputs"
+READ_DATA_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir/input_reads"
+```
+Setup workflow bash script
+```
+cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+rm -f ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+echo "#!/bin/bash" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+echo "module load cromwell/40 python3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+echo "cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_map.wdl \
+    MATERNAL_INPUT_READ_FILE_1='${READ_DATA_DIR}/${MATERNAL_SAMPLE_NAME}_read_pair_1.fq.gz' \
+    MATERNAL_INPUT_READ_FILE_2='${READ_DATA_DIR}/${MATERNAL_SAMPLE_NAME}_read_pair_2.fq.gz' \
+    PATERNAL_INPUT_READ_FILE_1='${READ_DATA_DIR}/${PATERNAL_SAMPLE_NAME}_read_pair_1.fq.gz' \
+    PATERNAL_INPUT_READ_FILE_2='${READ_DATA_DIR}/${PATERNAL_SAMPLE_NAME}_read_pair_2.fq.gz' \
+    PROBAND_INPUT_READ_FILE_1='${READ_DATA_DIR}/${PROBAND_SAMPLE_NAME}_read_pair_1.fq.gz' \
+    PROBAND_INPUT_READ_FILE_2='${READ_DATA_DIR}/${PROBAND_SAMPLE_NAME}_read_pair_2.fq.gz' \
+    SAMPLE_NAME_MATERNAL='${MATERNAL_SAMPLE_NAME}' \
+    SAMPLE_NAME_PATERNAL='${PATERNAL_SAMPLE_NAME}' \
+    SAMPLE_NAME_PROBAND='${PROBAND_SAMPLE_NAME}' \
+    READS_PER_CHUNK=500 \
+    PATH_LIST_FILE='${WORKFLOW_INPUT_DIR}/path_list_21.txt' \
+    XG_FILE='${WORKFLOW_INPUT_DIR}/snp1kg_maf0.01_chr21.xg' \
+    GCSA_FILE='${WORKFLOW_INPUT_DIR}/snp1kg_maf0.01_chr21.gcsa' \
+    GCSA_LCP_FILE='${WORKFLOW_INPUT_DIR}/snp1kg_maf0.01_chr21.gcsa.lcp' \
+    GBWT_FILE='${WORKFLOW_INPUT_DIR}/snp1kg_maf0.01_chr21.gbwt' \
+    SNARLS_FILE='${WORKFLOW_INPUT_DIR}/snp1kg_maf0.01_chr21.snarls' \
+    REF_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa' \
+    REF_INDEX_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa.fai' \
+    REF_DICT_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.dict' \
+    VG_CONTAINER='quay.io/vgteam/vg:v1.16.0' \
+    SPLIT_READ_CORES=16 \
+    SPLIT_READ_DISK=100 \
+    MAP_CORES=32 \
+    MAP_DISK=100 \
+    MAP_MEM=100 \
+    -c ${VG_WDL_WORKFLOW_DIR}/custom_biowulf_cromwell_singularity.conf \
+    -d ${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+```
+Run the trio mapping workflow
+```
+cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+```
+
+
+
 ## Cohort Whole Genome Workflow Instructions
-### Input Read Setup Instructions
+#### Input Read Setup Instructions
 Setup the cohort working directory. Only need to change `COHORT_NAME` from this template. The `COHORT_NAME` should be the sample name of the proband in a UDP cohort.
 ```
 COHORT_NAME="UDP_COHORT_NAME"
@@ -66,7 +149,7 @@ do
   cat ${PAIR_2_READS[@]} > ${READ_DATA_DIR}/${SAMPLE_NAME}_read_pair_2.fq.gz
 done
 ```
-### Step 1: Maternal-Paternal-Proband VG Mapping
+#### Step 1: Maternal-Paternal-Proband VG Mapping
 
 CD into cohort work directory and setup input variables.
 Only need to change `MATERNAL_SAMPLE_NAME`, `PATERNAL_SAMPLE_NAME` and `PROBAND_SAMPLE_NAME` from this template.
@@ -111,7 +194,9 @@ echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_map.wdl \
     SPLIT_READ_DISK=100 \
     MAP_CORES=32 \
     MAP_DISK=100 \
-    MAP_MEM=100" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+    MAP_MEM=100 \
+    -c ${VG_WDL_WORKFLOW_DIR}/custom_biowulf_cromwell_singularity.conf \
+    -d ${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 ```
 Run the trio mapping workflow
 ```
