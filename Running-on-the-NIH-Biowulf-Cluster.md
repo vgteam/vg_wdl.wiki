@@ -198,7 +198,7 @@ echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_parental_graph_constructio
     -c ${VG_WDL_WORKFLOW_DIR}/custom_biowulf_cromwell_singularity.conf \
     -d ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.final_outputs" >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
 ```
-Run the trio genotyping workflow
+Run the parental graph construction workflow
 ```
 cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
 sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
