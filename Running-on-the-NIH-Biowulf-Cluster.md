@@ -184,7 +184,7 @@ echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_parental_graph_constructio
     REF_INDEX_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa.fai' \
     REF_DICT_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.dict' \
     VG_CONTAINER='quay.io/vgteam/vg:v1.16.0' \
-    CONTIGS=['21'] \
+    CONTIGS='21' \
     REF_FASTA_GZ='${WORKFLOW_INPUT_DIR}/hs37d5.fa.gz' \
     PED_FILE='${WORKFLOW_INPUT_DIR}/HG002.ped' \
     GEN_MAP_FILES='${WORKFLOW_INPUT_DIR}/genetic_map_GRCh37.tar' \
