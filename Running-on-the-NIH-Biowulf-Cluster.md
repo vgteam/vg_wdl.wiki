@@ -44,7 +44,7 @@ wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/snpEff_v4_3_GRCh37.75.zi
 Create small workflow inputs directory and download files
 ```
 mkdir -p /data/$USER/tiny_workflow_inputs
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/path_list_21.txt -O /data/$USER/workflow_inputs/path_list_21.txt
+wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/path_list_21.txt -O /data/$USER/tiny_workflow_inputs/path_list_21.txt
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.xg -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.xg
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.gcsa -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.gcsa
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.gcsa.lcp -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.gcsa.lcp
