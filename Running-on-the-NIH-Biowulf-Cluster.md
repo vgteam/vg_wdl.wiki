@@ -33,8 +33,6 @@ wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/path_list_whole_genome.t
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_decoys_wgs_t289.xg -O /data/$USER/workflow_inputs/snp1kg_maf0.01_decoys.xg
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_decoys_wgs_t289.gcsa -O /data/$USER/workflow_inputs/snp1kg_maf0.01_decoys.gcsa
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_decoys_wgs_t289.gcsa.lcp -O /data/$USER/workflow_inputs/snp1kg_maf0.01_decoys.gcsa.lcp
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_decoys_wgs_t289.gbwt -O /data/$USER/workflow_inputs/snp1kg_maf0.01_decoys.gbwt
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_decoys_wgs_t289.snarls -O /data/$USER/workflow_inputs/snp1kg_maf0.01_decoys.snarls
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa -O /data/$USER/workflow_inputs/hs37d5.fa
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa.fai -O /data/$USER/workflow_inputs/hs37d5.fa.fai
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.dict -O /data/$USER/workflow_inputs/hs37d5.dict
@@ -48,8 +46,6 @@ wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/path_list_21.txt -O /dat
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.xg -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.xg
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.gcsa -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.gcsa
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.gcsa.lcp -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.gcsa.lcp
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.gbwt -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.gbwt
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_chr21_t289.snarls -O /data/$USER/tiny_workflow_inputs/snp1kg_maf0.01_chr21.snarls
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa -O /data/$USER/tiny_workflow_inputs/hs37d5.fa
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa.fai -O /data/$USER/tiny_workflow_inputs/hs37d5.fa.fai
 wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.dict -O /data/$USER/tiny_workflow_inputs/hs37d5.dict
