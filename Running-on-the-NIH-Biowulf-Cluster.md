@@ -24,6 +24,7 @@ virtualenv miniwdl_venv
 source miniwdl_venv/bin/activate
 pip3 install ./miniwdl
 deactivate
+exit
 ```
 #### Download graph reference indices and misc workflow inputs
 Create workflow inputs directory and download files
