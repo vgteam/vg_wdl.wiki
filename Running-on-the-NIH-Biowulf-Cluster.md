@@ -171,7 +171,7 @@ echo '#!/bin/bash' >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.
 echo "module load cromwell/40 python/3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
 echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
 echo "cd ${COHORT_WORKFLOW_DIR}" >> ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
-echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_call.wdl \
+echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_parental_graph_construction.wdl \
     COHORT_JOINT_VCF='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs/outputs/vgTrioPipeline.output_cohort_vcf/cohort_joint_genotyped_${PROBAND_SAMPLE_NAME}.vcf.gz' \
     COHORT_JOINT_VCF_INDEX='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs/outputs/vgTrioPipeline.output_cohort_vcf_index/cohort_joint_genotyped_${PROBAND_SAMPLE_NAME}.vcf.gz.tbi' \
     MATERNAL_INPUT_BAM_FILE='${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs/vgTrioPipeline.output_maternal_bam/${MATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam' \
