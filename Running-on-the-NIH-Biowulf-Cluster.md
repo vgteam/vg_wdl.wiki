@@ -107,11 +107,11 @@ echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_map.wdl \
     REF_INDEX_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa.fai' \
     REF_DICT_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.dict' \
     VG_CONTAINER='quay.io/vgteam/vg:v1.16.0' \
-    SPLIT_READ_CORES=16 \
-    SPLIT_READ_DISK=100 \
-    MAP_CORES=32 \
-    MAP_DISK=100 \
-    MAP_MEM=100 \
+    SPLIT_READ_CORES=2 \
+    SPLIT_READ_DISK=10 \
+    MAP_CORES=4 \
+    MAP_DISK=10 \
+    MAP_MEM=10 \
     -c ${VG_WDL_WORKFLOW_DIR}/custom_biowulf_cromwell_singularity.conf \
     -d ${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 ```
