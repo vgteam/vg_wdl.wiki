@@ -203,6 +203,7 @@ CD into cohort work directory and setup input variables.
 Only need to change the `SIBLING_SAMPLE_NAMES` bash list variable from this template. The proband sample name should be listed first.
 ```
 SIBLING_SAMPLE_NAMES=('HG002')
+PROBAND_SAMPLE_NAME="${SIBLING_SAMPLE_NAMES[0]}"
 VG_WDL_WORKFLOW_DIR="/data/${USER}/vg_wdl/workflows"
 WORKFLOW_INPUT_DIR="/data/${USER}/tiny_workflow_inputs"
 COHORT_WORKFLOW_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir"
