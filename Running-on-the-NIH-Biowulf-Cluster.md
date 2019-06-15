@@ -200,7 +200,7 @@ sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=24:00:00 ${PROBAN
 ```
 #### Step 4: Sibling VG Mapping against Parental Graph Reference
 CD into cohort work directory and setup input variables.
-Only need to change `SIBLING_SAMPLE_NAMES` from this template.
+Only need to change the `SIBLING_SAMPLE_NAMES` bash list variable from this template. The proband sample name should be listed first.
 ```
 SIBLING_SAMPLE_NAMES=('HG002')
 VG_WDL_WORKFLOW_DIR="/data/${USER}/vg_wdl/workflows"
