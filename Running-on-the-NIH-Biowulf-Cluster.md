@@ -207,10 +207,6 @@ VG_WDL_WORKFLOW_DIR="/data/${USER}/vg_wdl/workflows"
 WORKFLOW_INPUT_DIR="/data/${USER}/tiny_workflow_inputs"
 COHORT_WORKFLOW_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir"
 READ_DATA_DIR="${COHORT_WORKFLOW_DIR}/input_reads"
-```
-Setup workflow bash script
-```
-cd ${COHORT_WORKFLOW_DIR}
 SIB_READ_PAIR_1_LIST=""
 SIB_READ_PAIR_2_LIST=""
 SIB_ID_LIST=""
@@ -225,13 +221,16 @@ GCSA_FILE_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_pare
 GCSA_LCP_FILE_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.final_outputs -regex .*.gcsa.lcp))
 GBWT_FILE_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.final_outputs -regex .*.gbwt))
 SNARLS_FILE_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.final_outputs -regex .*.snarls))
-
+```
+Setup workflow bash script
+```
+cd ${COHORT_WORKFLOW_DIR}
 rm -f ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
 echo '#!/bin/bash' >> ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
 echo "module load cromwell/40 python/3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
 echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
 echo "cd ${COHORT_WORKFLOW_DIR}" >> ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
-echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_map.wdl \
+echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_2nd_iter_siblings_multi_map.wdl \
     ${SIB_READ_PAIR_1_LIST} \
     ${SIB_READ_PAIR_2_LIST} \
     ${SIB_ID_LIST} \
