@@ -235,7 +235,7 @@ echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_2nd_iter_siblings_multi_map.wdl
     ${SIB_READ_PAIR_1_LIST} \
     ${SIB_READ_PAIR_2_LIST} \
     ${SIB_ID_LIST} \
-    READS_PER_CHUNK=500 \
+    READS_PER_CHUNK=10000 \
     PATH_LIST_FILE='${WORKFLOW_INPUT_DIR}/path_list_21.txt' \
     XG_FILE='${XG_FILE_PATH}' \
     GCSA_FILE='${GCSA_FILE_PATH}' \
