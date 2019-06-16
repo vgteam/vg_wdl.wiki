@@ -263,12 +263,13 @@ sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=72:00:00 ${PROBAN
 CD into cohort work directory and setup input variables.
 Only need to change the `SIBLING_SAMPLE_NAMES` bash list variable from this template. The proband sample name should be listed first.
 ```
+MATERNAL_SAMPLE_NAME="HG004"
+PATERNAL_SAMPLE_NAME="HG003"
 SIBLING_SAMPLE_NAMES=('HG002')
 PROBAND_SAMPLE_NAME="${SIBLING_SAMPLE_NAMES[0]}"
 VG_WDL_WORKFLOW_DIR="/data/${USER}/vg_wdl/workflows"
 WORKFLOW_INPUT_DIR="/data/${USER}/tiny_workflow_inputs"
 COHORT_WORKFLOW_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir"
-READ_DATA_DIR="${COHORT_WORKFLOW_DIR}/input_reads"
 SIB_BAM_FILE_PARAMS=""
 SIB_BAM_FILE_INDEX_PARAMS=""
 SIB_ID_LIST=""
@@ -280,6 +281,8 @@ do
   SIB_BAM_FILE_INDEX_PARAMS+="SIBLING_BAM_FILE_INDEX_LIST='${SIB_BAM_FILE_INDEX_PATH}' "
   SIB_ID_LIST+="SAMPLE_NAME_SIBLING_LIST='${SIBLING_ID}' "
 done
+MATERNAL_GVCF_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs/outputs -name ${MATERNAL_SAMPLE_NAME}_dragen_genotyped.gvcf.gz))
+PATERNAL_GVCF_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs/outputs -name ${PATERNAL_SAMPLE_NAME}_dragen_genotyped.gvcf.gz))
 XG_FILE_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.final_outputs -regex .*.xg))
 ```
 Setup workflow bash script
@@ -291,8 +294,8 @@ echo "module load cromwell/40 python/3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_2nd_i
 echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 echo "cd ${COHORT_WORKFLOW_DIR}" >> ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_2nd_iter_pedigree_multi_call.wdl \
-    MATERNAL_GVCF='${COHORT_WORKFLOW_DIR}/' \
-    PATERNAL_GVCF='${COHORT_WORKFLOW_DIR}/' \
+    MATERNAL_GVCF='${MATERNAL_GVCF_PATH}' \
+    PATERNAL_GVCF='${PATERNAL_GVCF_PATH}' \
     ${SIB_BAM_FILE_PARAMS} \
     ${SIB_BAM_FILE_INDEX_PARAMS} \
     ${SIB_ID_LIST} \
