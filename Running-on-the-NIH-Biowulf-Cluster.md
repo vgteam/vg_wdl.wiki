@@ -399,3 +399,56 @@ Run the trio mapping workflow
 cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
 sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 ```
+#### Step 2: Maternal-Paternal-Proband Genotyping
+Setup input variables
+```
+MATERNAL_SAMPLE_NAME="UDP_MOM"
+PATERNAL_SAMPLE_NAME="UDP_DAD"
+PROBAND_SAMPLE_NAME="UDP_CHILD"
+VG_WDL_WORKFLOW_DIR="/data/${USER}/vg_wdl/workflows"
+WORKFLOW_INPUT_DIR="/data/${USER}/workflow_inputs"
+READ_DATA_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir/input_reads"
+MATERNAL_BAM_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${MATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam))
+MATERNAL_BAM_BAI_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${MATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam.bai))
+PATERNAL_BAM_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${PATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam))
+PATERNAL_BAM_BAI_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${PATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam.bai))
+PROBAND_BAM_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${PROBAND_SAMPLE_NAME}_merged.indel_realigned.bam))
+PROBAND_BAM_BAI_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${PROBAND_SAMPLE_NAME}_merged.indel_realigned.bam.bai))
+```
+Setup workflow bash script
+```
+cd ${COHORT_WORKFLOW_DIR}
+rm -f ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
+echo '#!/bin/bash' >> ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
+echo "module load cromwell/40 python/3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
+echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
+echo "cd ${COHORT_WORKFLOW_DIR}" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
+echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_call.wdl \
+    MATERNAL_INPUT_BAM_FILE='${MATERNAL_BAM_PATH}' \
+    MATERNAL_INPUT_BAM_FILE_INDEX='${MATERNAL_BAM_BAI_PATH}' \
+    PATERNAL_INPUT_BAM_FILE='${PATERNAL_BAM_PATH}' \
+    PATERNAL_INPUT_BAM_FILE_INDEX='${PATERNAL_BAM_BAI_PATH}' \
+    PROBAND_INPUT_BAM_FILE='${PROBAND_BAM_PATH}' \
+    PROBAND_INPUT_BAM_FILE_INDEX='${PROBAND_BAM_BAI_PATH}' \
+    SAMPLE_NAME_MATERNAL='${MATERNAL_SAMPLE_NAME}' \
+    SAMPLE_NAME_PATERNAL='${PATERNAL_SAMPLE_NAME}' \
+    SAMPLE_NAME_PROBAND='${PROBAND_SAMPLE_NAME}' \
+    PATH_LIST_FILE='${WORKFLOW_INPUT_DIR}/path_list_whole_genome.txt' \
+    XG_FILE='${WORKFLOW_INPUT_DIR}/snp1kg_maf0.01_decoys.xg' \
+    REF_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa' \
+    REF_INDEX_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.fa.fai' \
+    REF_DICT_FILE='${WORKFLOW_INPUT_DIR}/hs37d5.dict' \
+    VG_CONTAINER='quay.io/vgteam/vg:v1.16.0' \
+    SNPEFF_DATABASE='${WORKFLOW_INPUT_DIR}/snpEff_v4_3_GRCh37.75.zip' \
+    DRAGEN_REF_INDEX_NAME='hs37d5_v7' \
+    UDPBINFO_PATH='Udpbinfo' \
+    HELIX_USERNAME='${USER}' \
+    DRAGEN_MODE='true' \
+    -c ${VG_WDL_WORKFLOW_DIR}/custom_biowulf_cromwell_singularity.conf \
+    -d ${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
+```
+Run the trio genotyping workflow
+```
+cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
+```
