@@ -326,7 +326,8 @@ sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=24:00:00 ${PROBAN
 Setup the cohort working directory. Only need to change `COHORT_NAME` from this template. The `COHORT_NAME` should be the sample name of the proband in a UDP cohort.
 ```
 COHORT_NAME="UDP_COHORT_NAME"
-READ_DATA_DIR="/data/${USER}/vg_wdl_testrun/${COHORT_NAME}_cohort_workdir/input_reads"
+COHORT_WORKFLOW_DIR="/data/${USER}/vg_wdl_testrun/${COHORT_NAME}_cohort_workdir"
+READ_DATA_DIR="${COHORT_WORKFLOW_DIR}/input_reads"
 mkdir -p ${READ_DATA_DIR} && cd ${READ_DATA_DIR}
 ```
 Collect input reads for the cohort (this should take a few minutes)
@@ -357,16 +358,17 @@ PATERNAL_SAMPLE_NAME="UDP_DAD"
 PROBAND_SAMPLE_NAME="UDP_CHILD"
 VG_WDL_WORKFLOW_DIR="/data/${USER}/vg_wdl/workflows"
 WORKFLOW_INPUT_DIR="/data/${USER}/workflow_inputs"
-READ_DATA_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir/input_reads"
+COHORT_WORKFLOW_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+READ_DATA_DIR="${COHORT_WORKFLOW_DIR}/input_reads"
 ```
 Setup workflow bash script
 ```
-cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+cd ${COHORT_WORKFLOW_DIR}
 rm -f ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo '#!/bin/bash' >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "module load cromwell/40 python/3.6" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "source /data/${USER}/vg_wdl_testrun/miniwdl_venv/bin/activate" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
-echo "cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
+echo "cd ${COHORT_WORKFLOW_DIR}" >> ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 echo "miniwdl cromwell ${VG_WDL_WORKFLOW_DIR}/vg_trio_multi_map.wdl \
     MATERNAL_INPUT_READ_FILE_1='${READ_DATA_DIR}/${MATERNAL_SAMPLE_NAME}_read_pair_1.fq.gz' \
     MATERNAL_INPUT_READ_FILE_2='${READ_DATA_DIR}/${MATERNAL_SAMPLE_NAME}_read_pair_2.fq.gz' \
@@ -407,7 +409,8 @@ PATERNAL_SAMPLE_NAME="UDP_DAD"
 PROBAND_SAMPLE_NAME="UDP_CHILD"
 VG_WDL_WORKFLOW_DIR="/data/${USER}/vg_wdl/workflows"
 WORKFLOW_INPUT_DIR="/data/${USER}/workflow_inputs"
-READ_DATA_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir/input_reads"
+COHORT_WORKFLOW_DIR="/data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+READ_DATA_DIR="${COHORT_WORKFLOW_DIR}/input_reads"
 MATERNAL_BAM_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${MATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam))
 MATERNAL_BAM_BAI_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${MATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam.bai))
 PATERNAL_BAM_PATH=($(find ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs/outputs -name ${PATERNAL_SAMPLE_NAME}_merged.indel_realigned.bam))
