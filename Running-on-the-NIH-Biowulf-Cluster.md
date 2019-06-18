@@ -22,7 +22,6 @@ Download workflow inputs and set up miniwdl virtual environment to run vg_wdl wo
 ```
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_vg_wdl.sh -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
-git clone https://github.com/cmarkello/miniwdl.git
 exit
 ```
 
