@@ -33,7 +33,7 @@ Collect input read data
 ```
 COHORT_NAME="HG002"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${COHORT_NAME}_cohort_workdir"
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_input_reads.sh -i ${COHORT_NAME} -w ${COHORT_WORKFLOW_DIR} -t true
 ```
 #### Step 1: Maternal-Paternal-Proband VG Mapping
