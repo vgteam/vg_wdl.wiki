@@ -13,32 +13,23 @@ module load cromwell/40 git python/3.6
 
 Clone the github repo and create a work directory for running the wdl workflow:
 ```
+VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
+mkdir -p ${VG_WDL_DIR} && cd ${VG_WDL_DIR}
 git clone https://github.com/vgteam/vg_wdl.git
-mkdir -p vg_wdl_testrun && cd vg_wdl_testrun
 ```
 
-Download and set up miniwdl virtual environment to run vg_wdl workflows:
+Download workflow inputs and set up miniwdl virtual environment to run vg_wdl workflows:
 ```
+WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
+${VG_WDL_DIR}/vg_wdl/scripts/setup_vg_wdl.sh -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
 git clone https://github.com/cmarkello/miniwdl.git
-virtualenv miniwdl_venv
-source miniwdl_venv/bin/activate
-pip3 install ./miniwdl
-deactivate
 exit
 ```
-#### Download graph reference indices and misc workflow inputs
-Create workflow inputs directory and download files
-```
-mkdir -p /data/$USER/workflow_inputs
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/path_list_whole_genome.txt -O /data/$USER/workflow_inputs/path_list_whole_genome.txt
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_decoys_wgs_t289.xg -O /data/$USER/workflow_inputs/snp1kg_maf0.01_decoys.xg
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_decoys_wgs_t289.gcsa -O /data/$USER/workflow_inputs/snp1kg_maf0.01_decoys.gcsa
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/vg_t289_graph_references/snp1kg_maf0.01_decoys_wgs_t289.gcsa.lcp -O /data/$USER/workflow_inputs/snp1kg_maf0.01_decoys.gcsa.lcp
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa -O /data/$USER/workflow_inputs/hs37d5.fa
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.fa.fai -O /data/$USER/workflow_inputs/hs37d5.fa.fai
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/hs37d5.dict -O /data/$USER/workflow_inputs/hs37d5.dict
-wget https://storage.googleapis.com/cmarkell-vg-wdl-dev/snpEff_v4_3_GRCh37.75.zip -O /data/$USER/workflow_inputs/snpEff_v4_3_GRCh37.75.zip
-```
+
+
+
+
+
 ## Tiny HG002 Example
 Create small workflow inputs directory and download files
 ```
