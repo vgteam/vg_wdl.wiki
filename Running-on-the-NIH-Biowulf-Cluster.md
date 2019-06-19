@@ -194,7 +194,7 @@ PROBAND_SAMPLE_NAME="UDP_CHILD"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
 COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
-PED_FILE="${WORKFLOW_INPUT_DIR}/${PROBAND_SAMPLE_NAME}.ped"
+PED_FILE="${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}.ped"
 ```
 Setup workflow bash script
 ```
