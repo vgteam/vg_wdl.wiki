@@ -121,7 +121,7 @@ COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_w
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s 'HG002' -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR} -t true
 
 ```
-Run the trio genotyping workflow
+Run the cohort genotyping workflow
 ```
 cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
 sbatch --cpus-per-task=2 --mem=10g --gres=lscratch:50 --time=10:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
@@ -204,4 +204,43 @@ Run the parental graph construction workflow
 ```
 cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:100 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.part_3.sh
+```
+#### Step 4: Sibling VG Mapping against Parental Graph Reference
+CD into cohort work directory and setup input variables.
+The `-s` flag in the `setup_sibling_mapping_script.part_4.sh` script lists the sample IDs in the sibling list. The proband sample name should be listed first. Example: setup_sibling_mapping_script.part_4.sh -s 'HG002' -s 'SIBLING_1_ID' -s 'SIBLING_2_ID'
+```
+PROBAND_SAMPLE_NAME="UDP_CHILD"
+SIBLING_1_SAMPLE_NAME="UDP_SIB_1"
+SIBLING_2_SAMPLE_NAME="UDP_SIB_2"
+VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
+WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+
+${VG_WDL_DIR}/vg_wdl/scripts/setup_sibling_mapping_script.part_4.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
+```
+Run the sibling alignment workflow
+```
+cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
+```
+#### Step 5: 2nd Iteration Sibling Genotyping and Cohort Joint Genotyping
+CD into cohort work directory and setup input variables.
+The `-s` flag in the `setup_pedigree_calling_script.part_5.sh` script lists the sample IDs in the sibling list. The proband sample name should be listed first. Example: setup_pedigree_calling_script.part_5.sh -s 'HG002' -s 'SIBLING_1_ID' -s 'SIBLING_2_ID' ...
+```
+MATERNAL_SAMPLE_NAME="UDP_MOM"
+PATERNAL_SAMPLE_NAME="UDP_DAD"
+PROBAND_SAMPLE_NAME="UDP_CHILD"
+SIBLING_1_SAMPLE_NAME="UDP_SIB_1"
+SIBLING_2_SAMPLE_NAME="UDP_SIB_2"
+VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
+WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+
+${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
+
+```
+Run the cohort genotyping workflow
+```
+cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 ```
