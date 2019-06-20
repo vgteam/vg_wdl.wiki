@@ -104,7 +104,7 @@ ${VG_WDL_DIR}/vg_wdl/scripts/setup_sibling_mapping_script.part_4.sh -s ${PROBAND
 ```
 Run the sibling alignment workflow
 ```
-cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=2 --mem=10g --gres=lscratch:50 --time=10:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
 ```
 #### Step 5: 2nd Iteration Sibling Genotyping and Cohort Joint Genotyping
@@ -123,7 +123,7 @@ ${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s 'HG002' 
 ```
 Run the cohort genotyping workflow
 ```
-cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=2 --mem=10g --gres=lscratch:50 --time=10:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 ```
 
