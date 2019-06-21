@@ -156,7 +156,7 @@ ${VG_WDL_DIR}/vg_wdl/scripts/setup_trio_mapping_script.part_1.sh -p ${PROBAND_SA
 ```
 Run the trio mapping workflow
 ```
-cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_trio_map.part_1.sh
 ```
 #### Step 2: Maternal-Paternal-Proband Genotyping
@@ -175,7 +175,7 @@ ${VG_WDL_DIR}/vg_wdl/scripts/setup_trio_calling_script.part_2.sh -p ${PROBAND_SA
 ```
 Run the trio genotyping workflow
 ```
-cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=100g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_trio_call.part_2.sh
 ```
 #### Step 3: Paternal Graph Construction
@@ -220,7 +220,7 @@ ${VG_WDL_DIR}/vg_wdl/scripts/setup_sibling_mapping_script.part_4.sh -s ${PROBAND
 ```
 Run the sibling alignment workflow
 ```
-cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
 ```
 #### Step 5: 2nd Iteration Sibling Genotyping and Cohort Joint Genotyping
@@ -241,6 +241,6 @@ ${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s ${PROBAN
 ```
 Run the cohort genotyping workflow
 ```
-cd /data/${USER}/vg_wdl_testrun/${PROBAND_SAMPLE_NAME}_cohort_workdir
+cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 ```
