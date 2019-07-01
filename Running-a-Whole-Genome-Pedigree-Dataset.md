@@ -137,3 +137,19 @@ Run the cohort genotyping workflow
 cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 ```
+
+#### Copy files to an output directory
+```
+MATERNAL_SAMPLE_NAME="UDP_MOM"
+PATERNAL_SAMPLE_NAME="UDP_DAD"
+PROBAND_SAMPLE_NAME="UDP_CHILD"
+SIBLING_1_SAMPLE_NAME="UDP_SIB_1"
+SIBLING_2_SAMPLE_NAME="UDP_SIB_2"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
+OUTPUT_DIR="${COHORT_WORKFLOW_DIR}/workflow_outputs"
+
+${VG_WDL_DIR}/vg_wdl/scripts/collect_outputs.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -o ${OUTPUT_DIR}
+```
+
+
