@@ -242,5 +242,5 @@ ${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s ${PROBAN
 Run the cohort genotyping workflow
 ```
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
+sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 ```
