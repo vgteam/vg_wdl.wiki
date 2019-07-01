@@ -9,4 +9,5 @@ For more information about WDL and Cromwell and how to use them together please 
 
 ## Usage guides
 #### NIH Biowulf Cluster Usage
-* [[Running on the NIH Biowulf Cluster]]
+* [[Running a Tiny HG002 Example]]
+* [[Running a Whole Genome Pedigree Dataset]]
