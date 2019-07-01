@@ -151,5 +151,13 @@ OUTPUT_DIR="${COHORT_WORKFLOW_DIR}/workflow_outputs"
 
 ${VG_WDL_DIR}/vg_wdl/scripts/collect_outputs.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -o ${OUTPUT_DIR}
 ```
+Delete intermediate workflow directories
+```
+rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.final_outputs 
+```
 
 
