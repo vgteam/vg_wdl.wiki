@@ -138,6 +138,28 @@ cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 ```
 
+#### Step 6: 2nd Iteration Cohort Indel realignment
+CD into cohort work directory and setup input variables.
+The `-s` flag in the `setup_pedigree_calling_script.part_6.sh` script lists the sample IDs in the sibling list. The proband sample name should be listed first. Example: setup_pedigree_indel_realignment_script.part_6.sh -s 'HG002' -s 'SIBLING_1_ID' -s 'SIBLING_2_ID' ...
+```
+MATERNAL_SAMPLE_NAME="UDP_MOM"
+PATERNAL_SAMPLE_NAME="UDP_DAD"
+PROBAND_SAMPLE_NAME="UDP_CHILD"
+SIBLING_1_SAMPLE_NAME="UDP_SIB_1"
+SIBLING_2_SAMPLE_NAME="UDP_SIB_2"
+VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
+WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+
+${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_indel_realignment_script.part_6.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
+
+```
+Run the cohort genotyping workflow
+```
+cd ${COHORT_WORKFLOW_DIR}
+sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_indel_realign.part_6.sh
+```
+
 #### Copy files to an output directory
 ```
 MATERNAL_SAMPLE_NAME="UDP_MOM"
