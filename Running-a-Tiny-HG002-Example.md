@@ -119,7 +119,7 @@ VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/tiny_workflow_inputs"
 COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
 
-${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s 'HG002' -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR} -t true
+${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s ${PROBAND_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR} -t true
 
 ```
 Run the cohort genotyping workflow
@@ -127,3 +127,23 @@ Run the cohort genotyping workflow
 cd ${COHORT_WORKFLOW_DIR}
 sbatch --cpus-per-task=2 --mem=10g --gres=lscratch:50 --time=10:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
 ```
+#### Step 6: 2nd Iteration Cohort Indel realignment
+CD into cohort work directory and setup input variables.
+The `-s` flag in the `setup_pedigree_calling_script.part_6.sh` script lists the sample IDs in the sibling list. The proband sample name should be listed first. Example: setup_pedigree_indel_realignment_script.part_6.sh -s 'HG002' -s 'SIBLING_1_ID' -s 'SIBLING_2_ID' ...
+```
+MATERNAL_SAMPLE_NAME="HG004"
+PATERNAL_SAMPLE_NAME="HG003"
+PROBAND_SAMPLE_NAME="HG002"
+VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
+WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+
+${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_indel_realignment_script.part_6.sh -s ${PROBAND_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
+
+```
+Run the cohort genotyping workflow
+```
+cd ${COHORT_WORKFLOW_DIR}
+sbatch --cpus-per-task=2 --mem=10g --gres=lscratch:50 --time=10:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_indel_realign.part_6.sh
+```
+
