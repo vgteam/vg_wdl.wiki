@@ -23,7 +23,7 @@ exit
 ```
 Collect input read data
 ```
-COHORT_NAME="HG002"
+COHORT_NAME="HG002_tiny"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${COHORT_NAME}_cohort_workdir"
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_input_reads.sh -i ${COHORT_NAME} -w ${COHORT_WORKFLOW_DIR} -t true
@@ -39,7 +39,7 @@ PATERNAL_SAMPLE_NAME="HG003"
 PROBAND_SAMPLE_NAME="HG002"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/tiny_workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/HG002_tiny_cohort_workdir"
 ```
 Setup workflow bash script
 ```
@@ -58,7 +58,7 @@ PATERNAL_SAMPLE_NAME="HG003"
 PROBAND_SAMPLE_NAME="HG002"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/tiny_workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/HG002_tiny_cohort_workdir"
 
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_trio_calling_script.part_2.sh -p ${PROBAND_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR} -t true
 ```
@@ -75,7 +75,7 @@ PATERNAL_SAMPLE_NAME="HG003"
 PROBAND_SAMPLE_NAME="HG002"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/tiny_workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/HG002_tiny_cohort_workdir"
 PED_FILE="${WORKFLOW_INPUT_DIR}/HG002.ped"
 
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_parent_graph_construct_script.part_3.sh -p ${PROBAND_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -c ${PED_FILE} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR} -t true
@@ -92,7 +92,7 @@ The `-s` flag in the `setup_sibling_mapping_script.part_4.sh` script lists the s
 PROBAND_SAMPLE_NAME="HG002"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/tiny_workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/HG002_tiny_cohort_workdir"
 
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_sibling_mapping_script.part_4.sh -s ${PROBAND_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR} -t true
 ```
@@ -110,7 +110,7 @@ PATERNAL_SAMPLE_NAME="HG003"
 PROBAND_SAMPLE_NAME="HG002"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/tiny_workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/HG002_tiny_cohort_workdir"
 
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s ${PROBAND_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR} -t true
 
@@ -129,7 +129,7 @@ PATERNAL_SAMPLE_NAME="HG003"
 PROBAND_SAMPLE_NAME="HG002"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/HG002_tiny_cohort_workdir"
 
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_indel_realignment_script.part_6.sh -s ${PROBAND_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
 
