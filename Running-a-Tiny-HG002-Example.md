@@ -15,18 +15,11 @@ VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 mkdir -p ${VG_WDL_DIR} && cd ${VG_WDL_DIR}
 git clone https://github.com/vgteam/vg_wdl.git
 ```
-Download workflow inputs and set up miniwdl virtual environment to run vg_wdl workflows:
-```
-WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
-${VG_WDL_DIR}/vg_wdl/scripts/setup_vg_wdl.sh -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
-exit
-```
-
-Create small workflow inputs directory and download files
+Create small workflow inputs directory, download workflow inputs, and setup miniwdl virtual environment:
 ```
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/tiny_workflow_inputs"
-VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 ${VG_WDL_DIR}/vg_wdl/scripts/setup_vg_wdl.sh -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR} -t true
+exit
 ```
 Collect input read data
 ```
