@@ -100,87 +100,82 @@ sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:100 --time=72:00:00 ${PROBAND
 ```
 #### Step 4: Sibling VG Mapping against Parental Graph Reference
 CD into cohort work directory and setup input variables.
-The `-s` flag in the `setup_sibling_mapping_script.part_4.sh` script lists the sample IDs in the sibling list. The proband sample name should be listed first. Example: setup_sibling_mapping_script.part_4.sh -s 'HG002' -s 'SIBLING_1_ID' -s 'SIBLING_2_ID'
+The `SIBLING_ID_LIST` bash array variable needs to list the proband and sibling ids in a space-delimited manner. The proband must be listed first. For example, if the pedigree has one proband `UDP_PROBAND` and 2 additional siblings `UDP_SIB_1` and `UDP_SIB_2`:
+SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2").
 ```
-PROBAND_SAMPLE_NAME="UDP_CHILD"
-SIBLING_1_SAMPLE_NAME="UDP_SIB_1"
-SIBLING_2_SAMPLE_NAME="UDP_SIB_2"
+SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
 
-${VG_WDL_DIR}/vg_wdl/scripts/setup_sibling_mapping_script.part_4.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
+${VG_WDL_DIR}/vg_wdl/scripts/setup_sibling_mapping_script.part_4.sh -s "${SIBLING_ID_LIST[*]}" -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
 ```
 Run the sibling alignment workflow
 ```
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=72:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.part_4.sh
+sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=72:00:00 ${SIBLING_ID_LIST[0]}_cohort_2nd_iter_sibling_map.part_4.sh
 ```
 #### Step 5: 2nd Iteration Sibling Genotyping and Cohort Joint Genotyping
 CD into cohort work directory and setup input variables.
-The `-s` flag in the `setup_pedigree_calling_script.part_5.sh` script lists the sample IDs in the sibling list. The proband sample name should be listed first. Example: setup_pedigree_calling_script.part_5.sh -s 'HG002' -s 'SIBLING_1_ID' -s 'SIBLING_2_ID' ...
+The `SIBLING_ID_LIST` bash array variable needs to list the proband and sibling ids in a space-delimited manner. The proband must be listed first. For example, if the pedigree has one proband `UDP_PROBAND` and 2 additional siblings `UDP_SIB_1` and `UDP_SIB_2`:
+SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2").
 ```
 MATERNAL_SAMPLE_NAME="UDP_MOM"
 PATERNAL_SAMPLE_NAME="UDP_DAD"
-PROBAND_SAMPLE_NAME="UDP_CHILD"
-SIBLING_1_SAMPLE_NAME="UDP_SIB_1"
-SIBLING_2_SAMPLE_NAME="UDP_SIB_2"
+SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
 
-${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
+${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_calling_script.part_5.sh -s "${SIBLING_ID_LIST[*]}" -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
 
 ```
 Run the cohort genotyping workflow
 ```
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.part_5.sh
+sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=24:00:00 ${SIBLING_ID_LIST[0]}_cohort_2nd_iter_pedigree_call.part_5.sh
 ```
 
 #### Step 6: 2nd Iteration Cohort Indel realignment
 CD into cohort work directory and setup input variables.
-The `-s` flag in the `setup_pedigree_calling_script.part_6.sh` script lists the sample IDs in the sibling list. The proband sample name should be listed first. Example: setup_pedigree_indel_realignment_script.part_6.sh -s 'HG002' -s 'SIBLING_1_ID' -s 'SIBLING_2_ID' ...
+The `SIBLING_ID_LIST` bash array variable needs to list the proband and sibling ids in a space-delimited manner. The proband must be listed first. For example, if the pedigree has one proband `UDP_PROBAND` and 2 additional siblings `UDP_SIB_1` and `UDP_SIB_2`:
+SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2").
 ```
 MATERNAL_SAMPLE_NAME="UDP_MOM"
 PATERNAL_SAMPLE_NAME="UDP_DAD"
-PROBAND_SAMPLE_NAME="UDP_CHILD"
-SIBLING_1_SAMPLE_NAME="UDP_SIB_1"
-SIBLING_2_SAMPLE_NAME="UDP_SIB_2"
+SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
 
-${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_indel_realignment_script.part_6.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
+${VG_WDL_DIR}/vg_wdl/scripts/setup_pedigree_indel_realignment_script.part_6.sh -s "${SIBLING_ID_LIST[*]}" -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -g ${WORKFLOW_INPUT_DIR} -v ${VG_WDL_DIR}
 
 ```
 Run the cohort genotyping workflow
 ```
 cd ${COHORT_WORKFLOW_DIR}
-sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=24:00:00 ${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_indel_realign.part_6.sh
+sbatch --cpus-per-task=6 --mem=50g --gres=lscratch:200 --time=24:00:00 ${SIBLING_ID_LIST[0]}_cohort_2nd_iter_pedigree_indel_realign.part_6.sh
 ```
 
 #### Copy files to an output directory
 ```
 MATERNAL_SAMPLE_NAME="UDP_MOM"
 PATERNAL_SAMPLE_NAME="UDP_DAD"
-PROBAND_SAMPLE_NAME="UDP_CHILD"
-SIBLING_1_SAMPLE_NAME="UDP_SIB_1"
-SIBLING_2_SAMPLE_NAME="UDP_SIB_2"
-COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${PROBAND_SAMPLE_NAME}_cohort_workdir"
+SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
+COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 OUTPUT_DIR="${COHORT_WORKFLOW_DIR}/workflow_outputs"
 
-${VG_WDL_DIR}/vg_wdl/scripts/collect_outputs.sh -s ${PROBAND_SAMPLE_NAME} -s ${SIBLING_1_SAMPLE_NAME} -s ${SIBLING_2_SAMPLE_NAME} -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -o ${OUTPUT_DIR}
+${VG_WDL_DIR}/vg_wdl/scripts/collect_outputs.sh -s "${SIBLING_ID_LIST[*]}" -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -o ${OUTPUT_DIR}
 ```
 Delete intermediate workflow directories if they still exist
 ```
-rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_map.final_outputs
-rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_trio_call.final_outputs
-rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_parental_graph_construction.final_outputs
-rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_sibling_map.final_outputs
-rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_call.final_outputs
-rm -fr ${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}_cohort_2nd_iter_pedigree_indel_realign.part_6.sh
+rm -fr ${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_cohort_trio_map.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_cohort_trio_call.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_cohort_parental_graph_construction.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_cohort_2nd_iter_sibling_map.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_cohort_2nd_iter_pedigree_call.final_outputs
+rm -fr ${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}_cohort_2nd_iter_pedigree_indel_realign.part_6.sh
 ```
 
 
