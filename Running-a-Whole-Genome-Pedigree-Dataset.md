@@ -164,7 +164,7 @@ PATERNAL_SAMPLE_NAME="UDP_DAD"
 SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
 COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
-OUTPUT_DIR="${COHORT_WORKFLOW_DIR}/workflow_outputs"
+OUTPUT_DIR="${SIBLING_ID_LIST[0]}_workflow_outputs"
 
 ${VG_WDL_DIR}/vg_wdl/scripts/collect_outputs.sh -s "${SIBLING_ID_LIST[*]}" -m ${MATERNAL_SAMPLE_NAME} -f ${PATERNAL_SAMPLE_NAME} -w ${COHORT_WORKFLOW_DIR} -o ${OUTPUT_DIR}
 ```
