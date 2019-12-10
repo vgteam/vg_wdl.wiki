@@ -22,12 +22,16 @@ ${VG_WDL_DIR}/vg_wdl/scripts/setup_vg_wdl.sh -g ${WORKFLOW_INPUT_DIR} -v ${VG_WD
 exit
 ```
 #### Input Read Setup Instructions
-Setup the cohort working directory and collect input reads for the cohort (this should take a few minutes). Only need to change `COHORT_NAME` from this template. The `COHORT_NAME` should be the sample name of the proband in a UDP cohort.
+Setup the cohort working directory and collect input reads for the cohort (this should take a few minutes). Only need to change `COHORT_NAME` from this template. The `COHORT_NAME` should be the sample name of the proband in a UDP cohort. The `COHORT_NAMES_LIST` bash array variable needs to list the proband, sibling and parental ids in a space-delimited manner.
+
+`COHORT_INPUT_DATA` should contain the full path to the directory containing all raw read data of the cohort. For example, if the raw reads for `PROBAND` and `SIBLING_1` are located in `/data/Udpdata/Individuals/PROBAND/R1_fastq.gz` and `/data/Udpdata/Individuals/SIBLING_1/R1_fastq.gz` respectively then the path for `COHORT_INPUT_DATA` should be `/data/Udpdata/Individuals/`.
 ```
 COHORT_NAME="UDP****"
+COHORT_NAMES_LIST=("UDP_MATERNAL" "UDP_PATERNAL" "UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${COHORT_NAME}_cohort_workdir"
-${VG_WDL_DIR}/vg_wdl/scripts/setup_input_reads.sh -i ${COHORT_NAME} -w ${COHORT_WORKFLOW_DIR}
+COHORT_INPUT_DATA="/PATH/TO/DIRECTORY/CONTAINING/INPUT/READS"
+${VG_WDL_DIR}/vg_wdl/scripts/setup_input_reads.sh -l "${COHORT_NAMES_LIST[*]}" -w ${COHORT_WORKFLOW_DIR} -c ${COHORT_INPUT_DATA}
 ```
 
 ## Running the Workflow
