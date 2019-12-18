@@ -54,7 +54,7 @@ SIBLING_ID_LIST=("UDP_PROBAND" "UDP_SIB_1" "UDP_SIB_2")
 VG_WDL_DIR="/data/$USER/test_vg_wdl_run/wdl_tools"
 WORKFLOW_INPUT_DIR="/data/$USER/test_vg_wdl_run/workflow_inputs"
 COHORT_WORKFLOW_DIR="/data/$USER/test_vg_wdl_run/${SIBLING_ID_LIST[0]}_cohort_workdir"
-PED_FILE="${COHORT_WORKFLOW_DIR}/${PROBAND_SAMPLE_NAME}.ped"
+PED_FILE="${COHORT_WORKFLOW_DIR}/${SIBLING_ID_LIST[0]}.ped"
 ```
 Setup workflow bash script
 ```
