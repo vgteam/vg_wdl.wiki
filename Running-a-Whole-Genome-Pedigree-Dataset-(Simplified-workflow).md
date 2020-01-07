@@ -1,6 +1,6 @@
 ## Setup Instructions
 #### Setup the main working directory
-cd into a directory with at least 200 GB of allocated Disk space
+cd into a directory with at least 2TB of allocated Disk space
 ```
 cd /data/$USER
 ```
